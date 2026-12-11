@@ -3,6 +3,7 @@ freellmapi.config.json
 
 # Local env files
 .env
+.env.example
 
 # Logs
 *.log
