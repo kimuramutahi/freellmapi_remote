@@ -1,0 +1,12 @@
+# Real seed config with provider keys (never commit real keys)
+freellmapi.config.json
+
+# Local env files
+.env
+
+# Logs
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

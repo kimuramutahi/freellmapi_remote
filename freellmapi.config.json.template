@@ -1,0 +1,12 @@
+{
+  "admin": {
+    "email": "you@example.com",
+    "password": "CHANGE_ME_ON_FIRST_LOGIN"
+  },
+  "keys": [
+    { "platform": "groq", "key": "gsk_YOUR_GROQ_KEY", "label": "groq-main" },
+    { "platform": "google", "key": "AIza_YOUR_GEMINI_KEY", "label": "gemini" },
+    { "platform": "openrouter", "key": "sk-or-YOUR_OR_KEY", "label": "openrouter" }
+  ],
+  "routing": { "strategy": "balanced" }
+}

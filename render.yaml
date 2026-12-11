@@ -1,0 +1,31 @@
+# Render Blueprint for FreeLLMAPI (prebuilt GHCR image + persistent disk).
+# Apply via: Render Dashboard > New > Blueprint, or `render blueprints apply`.
+# Docs: https://docs.render.com/blueprint-spec
+
+services:
+  - type: web
+    name: freellmapi
+    runtime: image
+    image:
+      url: ghcr.io/tashfeenahmed/freellmapi:v0.16.70
+    plan: 0.5c-512mb # paid 512 MB plan ("Starter") — no spin-down, 24/7
+    healthCheckPath: /api/ping
+    disk:
+      name: freellmapi-data
+      mountPath: /app/server/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: "0.0.0.0"
+      - key: FREEAPI_BLOCK_PRIVATE_PROVIDER_URLS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: FREEAPI_CONFIG_PATH
+        value: /app/server/data/freellmapi.config.json
+      # ENCRYPTION_KEY is a secret — never commit the value. On first blueprint
+      # apply, Render prompts for it in the dashboard (64-char hex, see README).
+      - key: ENCRYPTION_KEY
+        sync: false
